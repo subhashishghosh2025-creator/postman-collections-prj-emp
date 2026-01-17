@@ -1,0 +1,178 @@
+{
+  "info": {
+    "_postman_id": "06091120-9148-440c-983f-5b9089f01fbd",
+    "name": "[Project] Repository Collections",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Employee Management",
+      "item": [
+        {
+          "name": "Add Employee",
+          "id": "24a3f19a-8215-4a5b-9d33-9d7d4ea53775",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"empName\" : \"Diwakar Sharma\",\r\n    \"empDesignation\": \"Technical Manager\",\r\n    \"empDOB\": \"1-05-1975\",\r\n    \"empSal\" : \"82000\",\r\n    \"empAddress\" : {\r\n        \"addressLine\" : \"P1, Pune\",\r\n        \"city\" : \"Pune\",\r\n        \"state\" : \"Maharastra\",\r\n        \"country\" : \"India\"\r\n    },\r\n    \"empProject\" : {\r\n        \"projectName\" : \"Robinson Deliveries\",\r\n        \"projectDesc\" : \"To handle all deliveries of company Robinson Deliveries\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Employees",
+          "id": "a645d535-dd5b-440c-9c83-fff0b267275b",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"empName\" : \"Subhashsih Ghosh\",\r\n    \"empDesignation\": \"Software Engineer\",\r\n    \"empDOB\": \"04-07-1987\",\r\n    \"empSal\" : \"18000\",\r\n    \"empAddress\" : {\r\n        \"addressLine\" : \"B1, Bangalore\",\r\n        \"city\" : \"Bangalore\",\r\n        \"state\" : \"Karnataka\",\r\n        \"country\" : \"India\"\r\n    },\r\n    \"empProject\" : {\r\n        \"projectName\" : \"Robinson Deliveries\",\r\n        \"projectDesc\" : \"To handle all deliveries of company Robinson Deliveries\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employee By Id",
+          "id": "cdff06f0-211e-4196-b25a-0d9aaff52cc3",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"empName\" : \"Subhashsih Ghosh\",\r\n    \"empDesignation\": \"Software Engineer\",\r\n    \"empDob\": \"04-07-1987\",\r\n    \"empSal\" : \"18000\",\r\n    \"empAddress\" : {\r\n        \"addressLine\" : \"B1, Bangalore\",\r\n        \"city\" : \"Bangalore\",\r\n        \"state\" : \"Karnataka\",\r\n        \"country\" : \"India\"\r\n    },\r\n    \"empProject\" : {\r\n        \"projectName\" : \"Robinson Deliveries\",\r\n        \"projectDesc\" : \"To handle all deliveries of company Robinson Deliveries\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Employee By Id",
+          "id": "9c77887e-0db3-41da-89ff-a27185db5ef5",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"empAddress\": {\r\n            \"addressLine\": \"B1, Bangalore\",\r\n            \"city\": \"Bangalore\",\r\n            \"country\": \"India\",\r\n            \"state\": \"Karnataka\"\r\n        },\r\n        \"empDOB\": \"1987-07-03T18:30:00.000Z\",\r\n        \"empDesignation\": \"Sr. Team Lead\",\r\n        \"empName\": \"Subhashsih Ghosh\",\r\n        \"empProject\": {\r\n            \"projectDesc\": \"To handle all deliveries of company Robinson Deliveries\",\r\n            \"projectName\": \"Robinson Deliveries\"\r\n        },\r\n        \"empSal\": 18000.0\r\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/update/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "update",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Employee By Id",
+          "id": "d9e95242-3a52-4636-a51e-e633410c2fb8",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"empName\" : \"Subhashsih Ghosh\",\r\n    \"empDesignation\": \"Software Engineer\",\r\n    \"empDob\": \"04-07-1987\",\r\n    \"empSal\" : \"18000\",\r\n    \"empAddress\" : {\r\n        \"addressLine\" : \"B1, Bangalore\",\r\n        \"city\" : \"Bangalore\",\r\n        \"state\" : \"Karnataka\",\r\n        \"country\" : \"India\"\r\n    },\r\n    \"empProject\" : {\r\n        \"projectName\" : \"Robinson Deliveries\",\r\n        \"projectDesc\" : \"To handle all deliveries of company Robinson Deliveries\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/delete/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "delete",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "1a0b4604-1679-4b38-9993-e280c96cf1b1"
+    }
+  ]
+}

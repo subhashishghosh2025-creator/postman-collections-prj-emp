@@ -1,0 +1,502 @@
+{
+  "info": {
+    "_postman_id": "951445c4-a7ab-43a5-8d81-b66d198f9155",
+    "name": "[Practice] Repository Collections",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Student Collections",
+      "item": [
+        {
+          "name": "Get All Students",
+          "id": "015cd9d5-0ad8-4f5e-925f-73afe2a5935c",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/students",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Student",
+          "id": "c5fccd4d-962b-4868-aec6-c7c7ddc94af7",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "   {\r\n        \"college\": {\r\n            \"collegeName\": \"GIET Mahlang\"\r\n        },\r\n        \"studentName\": \"Hinar Lakson\",\r\n        \"studentStream\": \"Electronics\"\r\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/students/student/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "students",
+                "student",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "9ba54db4-e0d1-491c-9348-d9004c530a19"
+    },
+    {
+      "name": "Book Collections",
+      "item": [
+        {
+          "name": "Get All Books",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "da8772ac-f48d-4943-add5-55096581ee31",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "id": "0ebe7083-ccf0-4867-aad8-d74ac736f6a7",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/books",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "books"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Book By Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d30f8749-940e-4665-9d94-2275e36a0c03",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "id": "d27c8c21-660c-4d03-9309-c719f251065b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/books/book/22",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "books",
+                "book",
+                "22"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Book",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "85464e51-df34-4b92-90c6-78e095bddf90",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "id": "12fe6203-2379-4467-aa44-fb6bfb6d0940",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"author\": \"hiv Khera\",\r\n    \"category\": \"Motivation\",\r\n    \"price\": 550,\r\n    \"title\": \"You Can Win\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/books/book/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "books",
+                "book",
+                "add"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Book",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "85464e51-df34-4b92-90c6-78e095bddf90",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "id": "99638653-6b72-49f9-a0db-d91f1353c45c",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"9\",\r\n    \"author\": \"Shiv Khera\",\r\n    \"category\": \"Motivation\",\r\n    \"price\": 580,\r\n    \"title\": \"You Can Win\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/books/book/update",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "books",
+                "book",
+                "update"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Book By Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "85464e51-df34-4b92-90c6-78e095bddf90",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "id": "12d3a3bb-6d7d-47b3-9b70-13018729fd9d",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"9\",\r\n    \"author\": \"Shiv Khera\",\r\n    \"category\": \"Motivation\",\r\n    \"price\": 580,\r\n    \"title\": \"You Can Win\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/books/book/delete/11",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "books",
+                "book",
+                "delete",
+                "11"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        }
+      ],
+      "id": "482fae8d-0165-40b3-9e66-80fda9e0b495"
+    },
+    {
+      "name": "Employee Collections",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "id": "ffc0c1a7-a2aa-435d-9e2f-dd9b0ab9b51a",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/employees",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employee By Id",
+          "id": "90ae8993-a1ad-4905-bcbf-eff27158dd6b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Employee [1]",
+          "id": "23a23cbb-bde2-4458-b10d-702b8ac95db6",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"address\": {\r\n        \"addressLine\": \"B21, Church Street\",\r\n        \"city\": \"Bangalore\",\r\n        \"country\": \"India\"\r\n    },\r\n    \"age\": 38,\r\n    \"firstName\": \"Subhashish\",\r\n    \"lastName\": \"Ghosh\",\r\n    \"project\": {\r\n        \"projectDesc\": \"To integrate GCP with the app\",\r\n        \"projectName\": \"Google Cloud Services\"\r\n    },\r\n    \"salary\": 24000.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Employee [2]",
+          "id": "5a555dc5-05a3-46d5-87ff-e1a51629c8a1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"address\": {\r\n        \"addressLine\": \"C47, Ballari\",\r\n        \"city\": \"Bangalore\",\r\n        \"country\": \"India\"\r\n    },\r\n    \"age\": 46,\r\n    \"firstName\": \"Alex\",\r\n    \"lastName\": \"Thomas\",\r\n    \"project\": {\r\n        \"projectDesc\": \"To integrate Amazon Webservice\",\r\n        \"projectName\": \"Amazon Webservice Integration\"\r\n    },\r\n    \"salary\": 45000.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Employee [3]",
+          "id": "8c6e1c3e-1063-40ca-b4f4-5cd442699eff",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"address\": {\r\n        \"addressLine\": \"M34, Sea Link Road\",\r\n        \"city\": \"Mumbai\",\r\n        \"country\": \"India\"\r\n    },\r\n    \"age\": 25,\r\n    \"firstName\": \"Sally\",\r\n    \"lastName\": \"Poma\",\r\n    \"project\": {\r\n        \"projectDesc\": \"To integrate Amazon Webservice\",\r\n        \"projectName\": \"Amazon Webservice Integration\"\r\n    },\r\n    \"salary\": 12000.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Employee",
+          "id": "bf0ebae5-efbf-43d3-b4cb-1f2bc3fc2496",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"address\": {\r\n        \"addressId\": 2,\r\n        \"addressLine\": \"C47, Ballari\",\r\n        \"city\": \"Bangalore\",\r\n        \"country\": \"India\"\r\n    },\r\n    \"age\": 46,\r\n    \"empId\": 2,\r\n    \"firstName\": \"Alex\",\r\n    \"lastName\": \"Thomas\",\r\n    \"project\": {\r\n        \"projectDesc\": \"This is to integrate Amazon Webservice\",\r\n        \"projectId\": 2,\r\n        \"projectName\": \"Amazon Webservice Integration\"\r\n    },\r\n    \"salary\": 24000.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/employees/employee/update",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "employees",
+                "employee",
+                "update"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "12332d0d-b6eb-4b4e-8c68-73f6218e3083"
+    },
+    {
+      "name": "File Upload Collection",
+      "item": [
+        {
+          "name": "New Request",
+          "id": "5a953fe0-7526-46a1-96dc-55218be82bad",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/upload-file",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "upload-file"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "63c31449-96e1-43bd-a77a-8aeee907d280"
+    }
+  ]
+}
